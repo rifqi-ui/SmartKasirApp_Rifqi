@@ -1,9 +1,10 @@
+// Kerangka navigasi utama SmartKasir: 4 tab aktif
 import 'package:flutter/material.dart';
 
-// Tab 0: Beranda & Katalog Produk (Modul M11)
-import 'dashboard_page.dart';
-// Tab 3: Profil Toko & Kelola Karyawan (Modul M12)
-import 'profil_toko_page.dart';
+import 'dashboard_page.dart'; // Tab 0: Beranda & Katalog Produk (M11)
+import 'transaksi_pos_page.dart'; // Tab 1: Kasir POS (M14)
+import 'riwayat_transaksi_page.dart'; // Tab 2: Riwayat & Omzet (M14)
+import 'profil_toko_page.dart'; // Tab 3: Profil Toko, Staf & CRM (M12-M13)
 
 class MainNavigationPage extends StatefulWidget {
   const MainNavigationPage({super.key});
@@ -13,27 +14,14 @@ class MainNavigationPage extends StatefulWidget {
 }
 
 class _MainNavigationPageState extends State<MainNavigationPage> {
-  // Indeks tab aktif (0 = Beranda)
+  // Indeks tab aktif (default 0 = Beranda)
   int _currentIndex = 0;
 
+  // Daftar 4 layar utama (semua aktif)
   final List<Widget> _pages = [
-    // 0: Beranda
     const DashboardPage(),
-    // 1: Kasir (placeholder M14)
-    const Center(
-      child: Text(
-        'Menu 2: Transaksi Kasir POS (Modul M14)',
-        style: TextStyle(fontSize: 16),
-      ),
-    ),
-    // 2: Riwayat (placeholder M14)
-    const Center(
-      child: Text(
-        'Menu 3: Riwayat Penjualan & Laporan (Modul M14)',
-        style: TextStyle(fontSize: 16),
-      ),
-    ),
-    // 3: Toko (M12)
+    const TransaksiPosPage(),
+    const RiwayatTransaksiPage(),
     const ProfilTokoPage(),
   ];
 
